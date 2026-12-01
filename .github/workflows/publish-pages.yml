@@ -40,17 +40,26 @@ jobs:
           test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
           test -z "$(git status --porcelain=v1 --untracked-files=all)"
           test -d site && test ! -L site
-          expected="$(printf '%s\n' _headers bookpkg.html favicon.svg index.html musicpkg.html style.css)"
+          expected="$(printf '%s\n' _headers bookpkg favicon.svg index.html musicpkg style.css)"
           actual="$(find site -mindepth 1 -maxdepth 1 -printf '%f\n' | LC_ALL=C sort)"
           test "$actual" = "$expected" || {
             printf 'STOP: unexpected public site files\n%s\n' "$actual" >&2
             exit 1
           }
 
+          for directory in bookpkg musicpkg; do
+            test -d "site/$directory" && test ! -L "site/$directory"
+            nested="$(find "site/$directory" -mindepth 1 -maxdepth 1 -printf '%f\\n' | LC_ALL=C sort)"
+            test "$nested" = "index.html" || {
+              printf 'STOP: unexpected files in site/%s: %s\\n' "$directory" "$nested" >&2
+              exit 1
+            }
+          done
+
           output="$RUNNER_TEMP/contentpkg-site"
           test ! -e "$output"
-          mkdir "$output"
-          for path in bookpkg.html favicon.svg index.html musicpkg.html style.css; do
+          mkdir -p "$output/bookpkg" "$output/musicpkg"
+          for path in bookpkg/index.html favicon.svg index.html musicpkg/index.html style.css; do
             test -f "site/$path" && test ! -L "site/$path"
             install -m 0644 -- "site/$path" "$output/$path"
           done

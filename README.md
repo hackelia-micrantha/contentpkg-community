@@ -11,6 +11,9 @@ then publishes the static artifact using GitHub's official Pages actions.
 Unrelated main changes may republish identical bytes to recover from a
 superseded run. The workflow excludes the Cloudflare-specific `site/_headers`
 file and does not publish private MUSICPKG implementation.
+The canonical site paths are `/musicpkg/` and `/bookpkg/`, each served by
+a directory-local `index.html` (not root-level `musicpkg.html` or
+`bookpkg.html`).
 
 **One-time Pages setting:** set **Settings → Pages → Build and deployment →
 Source: GitHub Actions** (instead of the historical `gh-pages` branch).
