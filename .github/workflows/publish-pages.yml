@@ -49,9 +49,9 @@ jobs:
 
           for directory in bookpkg musicpkg; do
             test -d "site/$directory" && test ! -L "site/$directory"
-            nested="$(find "site/$directory" -mindepth 1 -maxdepth 1 -printf '%f\\n' | LC_ALL=C sort)"
+            nested="$(find "site/$directory" -mindepth 1 -maxdepth 1 -printf '%f\n' | LC_ALL=C sort)"
             test "$nested" = "index.html" || {
-              printf 'STOP: unexpected files in site/%s: %s\\n' "$directory" "$nested" >&2
+              printf 'STOP: unexpected files in site/%s: %s\n' "$directory" "$nested" >&2
               exit 1
             }
           done
