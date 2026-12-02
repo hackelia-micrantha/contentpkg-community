@@ -9,7 +9,6 @@
   --visited: #64406e;
   --green: #e8efe7;
   --blue: #e8eef4;
-  --sand: #f3ecdf;
   --lilac: #eee9f1;
   font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   line-height: 1.5;
@@ -23,7 +22,7 @@ a:visited { color: var(--visited); }
 a:hover { text-decoration-thickness: 2px; }
 a:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
 .skip { position: absolute; top: .5rem; left: 1rem; padding: .5rem; background: var(--canvas); transform: translateY(-200%); }
-.skip:focus { transform: none; }
+.skip:focus { transform: none; z-index: 10; }
 .wrap { width: min(76rem, calc(100% - 2.5rem)); margin-inline: auto; }
 .nav, .footer { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: .8rem 1.5rem; padding-block: .75rem; }
 nav, .actions { display: flex; flex-wrap: wrap; gap: .65rem 1rem; align-items: center; }
@@ -32,7 +31,7 @@ nav { font-size: .875rem; }
 .brand:visited { color: var(--ink); }
 .mark { border: 1px solid var(--border); padding: .3rem; text-align: center; min-width: 2.5rem; font: 700 1rem/1.1 ui-monospace, monospace; }
 .mark small { display: block; font-size: .65rem; font-weight: 400; margin-top: .2rem; }
-.hero, .about { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr); align-items: center; gap: clamp(2rem, 5vw, 4rem); }
+.hero { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr); align-items: center; gap: clamp(2rem, 5vw, 4rem); }
 .hero { padding-block: clamp(3rem, 7vw, 6rem); }
 .section { padding-block: clamp(2.5rem, 5vw, 4.5rem); border-top: 1px solid #dededb; }
 h1, h2, h3, p { margin: 0 0 1rem; }
@@ -51,10 +50,9 @@ h3 { font-size: 1.1rem; line-height: 1.35; }
 .two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .three { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.5rem; }
 .grid article { min-width: 0; }
-.grid p, .about p { color: var(--muted); }
+.grid p { color: var(--muted); }
 .green { background: var(--green); }
 .blue { background: var(--blue); }
-.sand { background: var(--sand); }
 .lilac { background: var(--lilac); }
 .panel { padding: 1.25rem; border-radius: 10px; }
 .panel h3 { font-size: 1.2rem; }
@@ -63,7 +61,7 @@ h3 { font-size: 1.1rem; line-height: 1.35; }
 .footer { border-top: 1px solid var(--border); font-size: .875rem; color: var(--muted); margin-top: 1.5rem; }
 .footer p { margin: 0; }
 @media (max-width: 760px) {
-  .hero, .about, .three, .two { grid-template-columns: 1fr; }
+  .hero, .three, .two { grid-template-columns: 1fr; }
   .hero { padding-block: 2.5rem; gap: 2rem; }
   .section { padding-block: 2.5rem; }
   .nav { align-items: flex-start; }
@@ -82,6 +80,7 @@ h3 { font-size: 1.1rem; line-height: 1.35; }
 .hero p:not(.eyebrow), .section > p { max-width: 70ch; }
 .hero .meta { line-height: 1.5; }
 .product-grid { align-items: stretch; }
+@media (min-width: 761px) and (max-width: 1050px) { .hero { grid-template-columns: 1fr; } }
 .product-grid .panel { display: flex; flex-direction: column; }
 .product-grid .panel > a { margin-top: auto; }
 .product-figure { margin: 0; }
@@ -98,7 +97,7 @@ h3 { font-size: 1.1rem; line-height: 1.35; }
 .liner { position: absolute; bottom: 5%; right: 5%; width: 27%; min-height: 30%; padding: 5%; color: #22333a; background: #fff9e9; box-shadow: 3px 4px 0 #172c3626; }
 .liner i { display: block; height: 1px; margin: 5px 0; background: #7a827c; }
 .book-art { display: flex; align-items: center; justify-content: center; gap: 3%; padding: 8%; background: #ded4e1; border-radius: 6px; }
-.book { min-width: 0; width: 29%; height: 87%; display: flex; flex-direction: column; justify-content: space-between; align-items: center; color: #fff; text-align: center; padding: 8% 3%; border: 2px solid #fff6; border-left: 6px solid #ffffff35; box-shadow: 4px 5px 0 #3a283d26; }
+.book { min-width: 0; width: 29%; aspect-ratio: 2 / 3; display: flex; flex-direction: column; justify-content: space-between; align-items: center; color: #fff; text-align: center; padding: 8% 3%; border: 2px solid #fff6; border-left: 6px solid #ffffff35; box-shadow: 4px 5px 0 #3a283d26; }
 .book strong { font: 400 clamp(1rem, 4vw, 3rem)/1 Georgia, serif; }
 .book-one { background: #4c415b; transform: translateY(4%); }
 .book-two { background: #315d60; transform: translateY(-3%); }
