@@ -40,7 +40,7 @@ jobs:
           test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
           test -z "$(git status --porcelain=v1 --untracked-files=all)"
           test -d site && test ! -L site
-          expected="$(printf '%s\n' _headers bookpkg favicon.svg index.html musicpkg style.css)"
+          expected="$(printf '%s\n' _headers bookpkg favicon.svg index.html musicpkg phyllotaxis-LICENSE.txt phyllotaxis.css style.css)"
           actual="$(find site -mindepth 1 -maxdepth 1 -printf '%f\n' | LC_ALL=C sort)"
           test "$actual" = "$expected" || {
             printf 'STOP: unexpected public site files\n%s\n' "$actual" >&2
@@ -59,11 +59,16 @@ jobs:
           output="$RUNNER_TEMP/contentpkg-site"
           test ! -e "$output"
           mkdir -p "$output/bookpkg" "$output/musicpkg"
-          for path in bookpkg/index.html favicon.svg index.html musicpkg/index.html style.css; do
+          for path in bookpkg/index.html favicon.svg index.html musicpkg/index.html phyllotaxis-LICENSE.txt phyllotaxis.css style.css; do
             test -f "site/$path" && test ! -L "site/$path"
             install -m 0644 -- "site/$path" "$output/$path"
           done
           test -f site/_headers && test ! -L site/_headers
+          # Byte identities of the CSS and license extracted from the pinned npm release.
+          printf '%s\n' \
+            'c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4  site/phyllotaxis-LICENSE.txt' \
+            '1228812a080054ae901b13a7c984f92f6e801de135a8e8cec52c8fbe3849c1d5  site/phyllotaxis.css' \
+            | sha256sum --check --strict
           touch "$output/.nojekyll"
 
       - name: Configure GitHub Pages

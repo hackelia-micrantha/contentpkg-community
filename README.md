@@ -6,7 +6,7 @@ CONTENTPKG explores self-contained digital ownership through encrypted content p
 
 Public website deployment: each push to reviewed `main` triggers
 [Publish CONTENTPKG website](.github/workflows/publish-pages.yml), which
-stages only the five allowlisted `site/` HTML/CSS/SVG files and `.nojekyll`,
+stages only the seven allowlisted `site/` HTML/CSS/SVG/license files and `.nojekyll`,
 then publishes the static artifact using GitHub's official Pages actions.
 Unrelated main changes may republish identical bytes to recover from a
 superseded run. The workflow excludes the Cloudflare-specific `site/_headers`
@@ -14,6 +14,17 @@ file and does not publish private MUSICPKG implementation.
 The canonical site paths are `/musicpkg/` and `/bookpkg/`, each served by
 a directory-local `index.html` (not root-level `musicpkg.html` or
 `bookpkg.html`).
+
+**Design dependency:** The site vendors the unmodified `dist/chroma.css` and
+`LICENSE` from the npm release
+[`@micrantha/phyllotaxis@0.1.0-alpha.3`](https://www.npmjs.com/package/@micrantha/phyllotaxis/v/0.1.0-alpha.3).
+The release tarball is pinned by SRI
+`sha512-tEnUPBx4+eocV1cQZ2MKqFno/mPERBdVO6QEnjf7q+pF1bPcEDhlKSHwI1lB1vAJia21GTLcZuY/GuiPaOrW3w==`.
+For an intentional upgrade, acquire the exact release anonymously, verify its
+tarball SHA-512 before extracting those two files, and update their SHA-256
+identities in the existing publication workflow. No npm lifecycle scripts,
+React, CDN or browser JavaScript are required. The native dark-mode checkbox
+is keyboard-accessible, defaults to light and is page-local (not persisted).
 
 **One-time Pages setting:** set **Settings → Pages → Build and deployment →
 Source: GitHub Actions** (instead of the historical `gh-pages` branch).
