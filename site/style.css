@@ -111,7 +111,7 @@ h3 { font-size: 1.1rem; line-height: 1.35; }
 @media (max-width: 480px) {
   .nav { width: calc(100% - 1.5rem); }
   .nav nav { flex-basis: 100%; gap: .125rem; font-size: .8rem; }
-  .nav nav a { padding-inline: .125rem; }
+  .nav nav a { padding-inline: 0; }
 }
 
 /* Illustrative, CSS-only product artwork. No external assets or real covers. */
