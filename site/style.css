@@ -109,7 +109,8 @@ h3 { font-size: 1.1rem; line-height: 1.35; }
 .nav nav a[aria-current="page"] { color: var(--ink); font-weight: 700; text-decoration: none; }
 .nav nav .theme-toggle { flex: 0 0 44px; }
 @media (max-width: 480px) {
-  .nav nav { gap: .125rem; font-size: .8rem; }
+  .nav { width: calc(100% - 1.5rem); }
+  .nav nav { flex-basis: 100%; gap: .125rem; font-size: .8rem; }
   .nav nav a { padding-inline: .125rem; }
 }
 
