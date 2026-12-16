@@ -23,8 +23,7 @@
   place-items: center;
   width: 44px;
   height: 44px;
-  font-size: 1.6rem;
-  line-height: 1;
+  color: var(--ink);
   cursor: pointer;
 }
 .theme-toggle input {
@@ -40,10 +39,11 @@
   outline: 3px solid var(--phyllotaxis-color-focus);
   outline-offset: 3px;
 }
-.theme-toggle span { pointer-events: none; }
+.theme-icon { display: block; width: 24px; height: 24px; pointer-events: none; }
 @media (forced-colors: active) {
   .theme-toggle:has(input:focus-visible) { outline-color: Highlight; }
-  .theme-toggle:has(input:checked) span { color: Highlight; text-decoration: underline; }
+  .theme-icon .inverse-dot { fill: Canvas; }
+  .theme-toggle:has(input:checked) .theme-icon { color: Highlight; transform: rotate(180deg); }
 }
 
 * { box-sizing: border-box; }
@@ -104,10 +104,10 @@ h3 { font-size: 1.1rem; line-height: 1.35; }
 }
 
 /* Product navigation: distinguish the current page without relying on color. */
-.nav nav { gap: .35rem; }
+.nav nav { gap: .35rem; margin-inline-start: auto; }
 .nav nav a { display: inline-flex; align-items: center; min-height: 44px; padding: .35rem .65rem; }
 .nav nav a[aria-current="page"] { color: var(--ink); font-weight: 700; text-decoration: none; }
-.nav nav .theme-toggle { flex: 0 0 44px; }
+.nav nav .theme-toggle { flex: 0 0 44px; margin-inline-start: auto; }
 @media (max-width: 480px) {
   .nav { width: calc(100% - 1.5rem); }
   .nav nav { flex-basis: 100%; gap: .125rem; font-size: .8rem; }
